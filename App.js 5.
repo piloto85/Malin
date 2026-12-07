@@ -1,0 +1,53 @@
+JSX
+
+import React from 'react';
+import { View, Text, StyleSheet, ScrollView } from 'react-native';
+
+export default function App() {
+  return (
+    <ScrollView style={styles.container}>
+      <View style={styles.header}>
+        <Text style={styles.logo}>MALIN</Text>
+        <Text style={styles.subtitle}>Votre assistant intelligent</Text>
+      </View>
+
+      <Text style={styles.title}>Bienvenue sur MALIN !</Text>
+      <Text style={styles.description}>
+        Votre application intelligente pour simplifier votre quotidien.
+      </Text>
+
+      {[
+        ['🤖', 'Assistant IA'],
+        ['📅', 'Organisation'],
+        ['🔎', 'Recherche intelligente'],
+        ['📝', 'Mes documents'],
+        ['💡', 'Mes idées'],
+        ['⚙️', 'Paramètres']
+      ].map((item, index) => (
+        <View key={index} style={styles.card}>
+          <Text style={styles.icon}>{item[0]}</Text>
+          <Text style={styles.cardText}>{item[1]}</Text>
+        </View>
+      ))}
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, backgroundColor: '#101827', padding: 20 },
+  header: { alignItems: 'center', marginTop: 55, marginBottom: 35 },
+  logo: { color: '#45D6C5', fontSize: 42, fontWeight: 'bold' },
+  subtitle: { color: 'white', fontSize: 16 },
+  title: { color: 'white', fontSize: 25, fontWeight: 'bold' },
+  description: { color: '#B8C2D1', marginVertical: 15 },
+  card: {
+    backgroundColor: '#202E42',
+    padding: 22,
+    borderRadius: 15,
+    marginVertical: 8,
+    flexDirection: 'row',
+    alignItems: 'center'
+  },
+  icon: { fontSize: 28, marginRight: 18 },
+  cardText: { color: 'white', fontSize: 18, fontWeight: '600' }
+});
